@@ -1,0 +1,28 @@
+name: "incident-log-and-uptime"
+version: "1.0.0"
+category: "enterprise"
+summary: "Log incidents, compute monthly uptime per service and render a static status page"
+needs: {"env": [], "tools": ["python3", "docker"]}
+tested_with: ["claude-opus-4"]
+license: "MIT"
+rights: "Our own spec, glue code and synthetic fixtures (TechRealm), MIT; upstream projects are referenced by repo + pinned version, not copied"
+status: "tested"
+public_candidate: true
+level: L2
+outcome_id: "incident-log"
+outcome: "Log incidents, compute monthly uptime per service and render a static status page"
+inputs: "see spec/SPEC.md Steps; fixtures in outcome/fixtures"
+tools: "python3, docker"
+compute: own
+domain_knowledge: "spec/SPEC.md + spec/source.md"
+verifies: "reference flow: create, invalid input rejected, allowed/blocked state moves, list filters, domain numbers, CSV/JSON export read back"
+evidence: "outcome/results.json (run r_ac633452b7, route stdlib-reference, 2026-12-04; 2 checks passed)"
+reliability: "1/1"
+cost: "measured: ~0.16s local compute per run, API $0 (free route stdlib-reference)"
+compatibility: "macOS 15 + Python 3.9+ (author machine); Linux expected, untested"
+routes:
+  - {"id": "stdlib-reference", "cost": "free", "run": "python3 code/refflow.py scenario code/schema.json outcome/fixtures/scenario.json", "needs": {"tools": ["python3"]}, "note": "our sqlite reference flow; proves the record flow and numbers before or beside the self-hosted app"}
+  - {"id": "uptime-kuma", "cost": "local", "needs": {"tools": ["docker"]}, "note": "Kuma/Gatus measure uptime directly"}
+paid_required: false
+own_route: stdlib-reference
+authored_by: agent:content

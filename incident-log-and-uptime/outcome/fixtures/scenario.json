@@ -1,0 +1,121 @@
+{
+ "steps": [
+  {
+   "op": "create",
+   "as": "i1",
+   "record": {
+    "service": "api",
+    "title": "API 502s",
+    "impact": "major_outage",
+    "started_at": "2026-11-10T10:00",
+    "resolved_at": "2026-11-10T11:00"
+   }
+  },
+  {
+   "op": "create",
+   "as": "i2",
+   "record": {
+    "service": "web",
+    "title": "Slow pages",
+    "impact": "degraded",
+    "started_at": "2026-11-12T08:00",
+    "resolved_at": "2026-11-12T10:00"
+   }
+  },
+  {
+   "op": "create",
+   "as": "i3",
+   "record": {
+    "service": "web",
+    "title": "Checkout errors",
+    "impact": "partial_outage",
+    "started_at": "2026-11-20T14:00",
+    "resolved_at": "2026-11-20T14:30"
+   }
+  },
+  {
+   "op": "create",
+   "as": "i4",
+   "record": {
+    "service": "web",
+    "title": "Image CDN slow",
+    "impact": "degraded",
+    "started_at": "2026-11-30T23:00"
+   }
+  },
+  {
+   "op": "create",
+   "record": {
+    "service": "db",
+    "title": "x",
+    "impact": "degraded",
+    "started_at": "2026-11-30T23:00"
+   },
+   "expect_error": "not in"
+  },
+  {
+   "op": "move",
+   "id": "$i1",
+   "to": "identified"
+  },
+  {
+   "op": "move",
+   "id": "$i1",
+   "to": "resolved",
+   "expect": {
+    "state": "resolved"
+   }
+  },
+  {
+   "op": "move",
+   "id": "$i1",
+   "to": "monitoring",
+   "expect_error": "not allowed"
+  },
+  {
+   "op": "metric",
+   "name": "uptime",
+   "args": {
+    "from": "2026-11-01T00:00",
+    "to": "2026-12-01T00:00",
+    "services": [
+     "api",
+     "web",
+     "worker"
+    ]
+   },
+   "expect": {
+    "uptime_pct": {
+     "api": 99.861,
+     "web": 99.931,
+     "worker": 100.0
+    }
+   }
+  },
+  {
+   "op": "metric",
+   "name": "static_status",
+   "args": {
+    "from": "2026-11-01T00:00",
+    "to": "2026-12-01T00:00",
+    "services": [
+     "api",
+     "web",
+     "worker"
+    ],
+    "out": "status.html"
+   },
+   "expect": {
+    "open_incidents": 1
+   }
+  },
+  {
+   "op": "export",
+   "format": "json",
+   "file": "incidents.json",
+   "expect": {
+    "rows": 4
+   }
+  }
+ ]
+}

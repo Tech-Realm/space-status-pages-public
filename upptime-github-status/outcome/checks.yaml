@@ -1,0 +1,5 @@
+checks:
+  - {"name": "config", "run": "python3 code/upptime_check.py code/.upptimerc.yml", "expect_stdout": "UPPTIME CONFIG OK"}
+  - {"name": "template-pinned", "run": "curl -fsSL https://raw.githubusercontent.com/upptime/upptime/v2.0.0/.upptimerc.yml | grep -c '^sites:'", "expect_stdout": "1", "network": true}
+rubric:
+  - "The outcome works for a real user: Publish a free status page with Upptime (GitHub Actions + GitHub Pages)"

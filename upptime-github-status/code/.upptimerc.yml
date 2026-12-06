@@ -1,0 +1,12 @@
+owner: OUR-ORG
+repo: status
+sites:
+  - name: Website
+    url: https://example.com
+  - name: API
+    url: https://example.com/health
+  - name: Private admin
+    url: $ADMIN_URL
+status-website:
+  cname: status.example.com
+  name: Example status

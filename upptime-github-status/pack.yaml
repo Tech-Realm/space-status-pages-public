@@ -1,0 +1,29 @@
+name: "upptime-github-status"
+version: "1.0.0"
+category: "enterprise"
+summary: "Publish a free status page with Upptime (GitHub Actions + GitHub Pages)"
+needs: {"env": [], "tools": ["gh"]}
+tested_with: ["claude-opus-4"]
+license: "MIT"
+rights: "Our own spec, glue code and synthetic fixtures (TechRealm), MIT; upstream projects are referenced by repo + pinned version, not copied"
+status: "tested"
+public_candidate: true
+level: L2
+outcome_id: "status-page"
+outcome: "Publish a free status page with Upptime (GitHub Actions + GitHub Pages)"
+inputs: "see spec/SPEC.md Steps; fixtures in outcome/fixtures"
+tools: "gh"
+compute: hosted
+domain_knowledge: "spec/SPEC.md + spec/source.md"
+verifies: "config; template-pinned"
+evidence: "outcome/results.json (run r_67ef8cd6c7, route github-actions, 2026-12-04; 2 checks passed)"
+reliability: "1/1"
+cost: "measured: ~0.51s local compute per run, API $0 (free route github-actions)"
+compatibility: "macOS 15 + Python 3.9+ (author machine); Linux expected, untested"
+upstream:
+  - {"repo": "upptime/upptime", "license": "MIT", "version": "v2.0.0"}
+routes:
+  - {"id": "github-actions", "cost": "free", "run": "gh repo create OUR-ORG/status --template upptime/upptime --public", "needs": {"tools": ["gh"]}, "note": "free on public repos; private repos use Actions minutes"}
+paid_required: false
+own_route: none
+authored_by: agent:content

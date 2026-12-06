@@ -1,0 +1,9 @@
+id: status-pages-public
+title: "Status pages (public packs)"
+category: enterprise
+category_title: "Enterprise & templates"
+visibility: public-approved
+owner: waleed
+description: "Public packs from the status-pages space: 2 complete public packs."
+license: MIT
+env: []

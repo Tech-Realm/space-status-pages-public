@@ -1,0 +1,96 @@
+{
+  "1.0.0": {
+    "at": "2026-12-06",
+    "cost": {
+      "api_usd": null,
+      "compute_secs_avg": 0.51
+    },
+    "env": "darwin-a8f040c2",
+    "failed": [],
+    "history": [
+      {
+        "at": "2026-12-04T00:29:58",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "github-actions",
+        "run": "r_67ef8cd6c7",
+        "secs": 0.51
+      },
+      {
+        "at": "2026-12-04T18:00:46",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "github-actions",
+        "run": "r_a6125a6d2a",
+        "secs": 0.78
+      },
+      {
+        "at": "2026-12-04T18:00:46",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "github-actions",
+        "run": "r_b574eb4bd3",
+        "secs": 0.72
+      },
+      {
+        "at": "2026-12-04T18:00:47",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "github-actions",
+        "run": "r_79128a65ae",
+        "secs": 0.37
+      },
+      {
+        "at": "2026-12-04T18:13:46",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "github-actions",
+        "run": "r_762acaa9f9",
+        "secs": 0.59
+      },
+      {
+        "at": "2026-12-04T18:13:47",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "github-actions",
+        "run": "r_64188645af",
+        "secs": 0.35
+      },
+      {
+        "at": "2026-12-04T18:13:47",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "github-actions",
+        "run": "r_b77eaf4d2f",
+        "secs": 0.31
+      },
+      {
+        "at": "2026-12-06T14:54:57",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "github-actions",
+        "run": "r_e3dd6f6646",
+        "secs": 0.48
+      }
+    ],
+    "inputs": "default",
+    "ok": true,
+    "passed": 2,
+    "reliability": {
+      "ok": 8,
+      "total": 8
+    },
+    "route": "github-actions",
+    "run": "r_e3dd6f6646",
+    "secs": 0.48,
+    "total": 2
+  }
+}

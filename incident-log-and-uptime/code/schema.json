@@ -1,0 +1,58 @@
+{
+ "id_prefix": "INC",
+ "state_field": "status",
+ "fields": {
+  "service": {
+   "enum": [
+    "api",
+    "web",
+    "worker"
+   ],
+   "required": true
+  },
+  "title": {
+   "required": true
+  },
+  "impact": {
+   "enum": [
+    "degraded",
+    "partial_outage",
+    "major_outage",
+    "maintenance"
+   ],
+   "required": true
+  },
+  "started_at": {
+   "required": true,
+   "type": "datetime"
+  },
+  "resolved_at": {
+   "type": "datetime"
+  },
+  "status": {
+   "enum": [
+    "investigating",
+    "identified",
+    "monitoring",
+    "resolved"
+   ],
+   "default": "investigating"
+  }
+ },
+ "transitions": {
+  "investigating": [
+   "identified",
+   "monitoring",
+   "resolved"
+  ],
+  "identified": [
+   "monitoring",
+   "resolved"
+  ],
+  "monitoring": [
+   "resolved",
+   "investigating"
+  ],
+  "resolved": []
+ }
+}
